@@ -33,11 +33,11 @@ function eachShoeCheck() {
               <span>$${eachProduct.price}</span>
               <p>Size</p>
               <div class="left-flex">
-                <p>39</p>
-                <p>40</p>
-                <p>41</p>
-                <p>42</p>
-                <p>43</p>
+                <button type="button" class="size-option js-size-option" aria-pressed="false">39</button>
+                <button type="button" class="size-option js-size-option" aria-pressed="false">40</button>
+                <button type="button" class="size-option js-size-option" aria-pressed="false">41</button>
+                <button type="button" class="size-option js-size-option is-selected" aria-pressed="true">42</button>
+                <button type="button" class="size-option js-size-option" aria-pressed="false">43</button>
                  <button
                     type="button"
                     class="quantity-button js-quantity-minus"
@@ -45,7 +45,7 @@ function eachShoeCheck() {
                   >
                     −
                   </button>
-                  <span class="quantity js-quantity">0</span>
+                  <span class="quantity js-quantity" aria-live="polite">1</span>
                   <button
                     type="button"
                     class="quantity-button js-quantity-plus"
@@ -54,6 +54,7 @@ function eachShoeCheck() {
                     +
                   </button>
                 <button data-product-id="${eachProduct.Id}"  class='js-addTocart'>Add to Cart</button>
+                <span class="cart-feedback js-cart-feedback" role="status"></span>
               </div>
             </div>
           </div>
@@ -119,11 +120,40 @@ function eachShoeCheck() {
 }
 eachShoeCheck();
 
+const quantityDisplay = document.querySelector(".js-quantity");
+document.querySelectorAll(".js-quantity-minus, .js-quantity-plus").forEach((button) => {
+  button.addEventListener("click", () => {
+    const change = button.classList.contains("js-quantity-plus") ? 1 : -1;
+    quantityDisplay.textContent = String(
+      Math.max(1, Number(quantityDisplay.textContent) + change),
+    );
+  });
+});
+
+document.querySelectorAll(".js-size-option").forEach((sizeOption) => {
+  sizeOption.addEventListener("click", () => {
+    document.querySelectorAll(".js-size-option").forEach((option) => {
+      const selected = option === sizeOption;
+      option.classList.toggle("is-selected", selected);
+      option.setAttribute("aria-pressed", String(selected));
+    });
+  });
+});
+
 document.querySelectorAll(".js-addTocart").forEach((addtoCart) => {
   addtoCart.addEventListener("click", () => {
-    let productId = Number(addtoCart.dataset.productId);
-    cart.push(productId);
+    const productId = Number(addtoCart.dataset.productId);
+    const quantity = Number(quantityDisplay.textContent);
+    for (let item = 0; item < quantity; item += 1) {
+      cart.push(productId);
+    }
     localStorage.setItem("addtocart", JSON.stringify(cart));
+    const selectedSize = document.querySelector(".js-size-option.is-selected").textContent;
+    const cartSizes = JSON.parse(localStorage.getItem("cartSizes")) || {};
+    cartSizes[productId] = selectedSize;
+    localStorage.setItem("cartSizes", JSON.stringify(cartSizes));
+    document.querySelector(".js-cart-feedback").textContent =
+      `Added ${quantity} pair${quantity === 1 ? "" : "s"} in size ${selectedSize}.`;
   });
 });
 /*

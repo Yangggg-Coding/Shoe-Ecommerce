@@ -1,17 +1,29 @@
 import { products } from "../Data/data.js";
 import { cart } from "./cart.js";
 
-function displayAllProduct() {
-  const product = document.querySelector(".heroGrid");
-  products.forEach((shoe) => {
-    product.innerHTML += `
+const productGrid = document.querySelector(".heroGrid");
+const searchInput = document.querySelector("#product-search");
+const resultsMessage = document.querySelector("#catalog-results");
+const initialSearch = new URLSearchParams(window.location.search).get("q") || "";
+
+function displayAllProduct(search = "") {
+  const query = search.trim().toLowerCase();
+  const visibleProducts = products.filter((shoe) =>
+    `${shoe.Name} ${shoe.Brand} ${shoe.Category} ${shoe.Gender}`
+      .toLowerCase()
+      .includes(query),
+  );
+
+  productGrid.innerHTML = visibleProducts
+    .map(
+      (shoe) => `
     <div >
       <div
         class="hero-text js-product-container"
           data-product-id="${shoe.Id}"
       >        
         <img src="${shoe.Image}" alt="${shoe.Name}" />
-        <i data-product-id="${shoe.Id}" class="fa-regular fa-heart product-heart js-product-heart"title="Add to wishlist" ></i>
+        <button type="button" data-product-id="${shoe.Id}" class="fa-regular fa-heart product-heart js-product-heart" title="Add to wishlist" aria-label="Add to wishlist"></button>
         <h4>${shoe.Name}</h4>  
         <span>1 Color</span>
       </div> 
@@ -20,40 +32,71 @@ function displayAllProduct() {
           <button data-product-id="${shoe.Id}"  class='js-addTocart'>Add to Cart</button>
         </div>  
     </div>      
-    `;
-  });
-}
-displayAllProduct();
+    `,
+    )
+    .join("");
 
-//get the id from each shoe
-document.querySelectorAll(".js-product-container").forEach((product) => {
-  product.addEventListener("click", () => {
-    let productID = product.dataset.productId;
-    localStorage.setItem("productID", productID);
-    window.location.href = "Infor-Each-product.html";
+  resultsMessage.textContent = visibleProducts.length
+    ? `${visibleProducts.length} ${visibleProducts.length === 1 ? "shoe" : "shoes"} found`
+    : "No shoes match your search. Try another name, brand, or style.";
+
+  document.querySelectorAll(".js-product-container").forEach((product) => {
+    product.addEventListener("click", () => {
+      localStorage.setItem("productID", product.dataset.productId);
+      window.location.href = "Infor-Each-product.html";
+    });
   });
-});
-addtocart();
+
+  addtocart();
+  addWishlistListeners();
+}
+
+searchInput.value = initialSearch;
+displayAllProduct(initialSearch);
+searchInput.addEventListener("input", () => displayAllProduct(searchInput.value));
+
 //add to cart
 export function addtocart() {
   document.querySelectorAll(".js-addTocart").forEach((addtoCart) => {
     addtoCart.addEventListener("click", () => {
-      let productId = Number(addtoCart.dataset.productId);
+    const productId = Number(addtoCart.dataset.productId);
       cart.push(productId);
       localStorage.setItem("addtocart", JSON.stringify(cart));
+    addtoCart.textContent = "Added";
+    window.setTimeout(() => {
+      addtoCart.textContent = "Add to Cart";
+    }, 1200);
     });
   });
 }
 
-const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+function addWishlistListeners() {
+  const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
 
-document.querySelectorAll(".js-product-heart").forEach((heart) => {
-  heart.addEventListener("click", (event) => {
-    event.stopPropagation();
+  document.querySelectorAll(".js-product-heart").forEach((heart) => {
     const productId = Number(heart.dataset.productId);
-    if (!wishlist.includes(productId)) {
-      wishlist.push(productId);
-      localStorage.setItem("wishlist", JSON.stringify(wishlist));
-    }
+    const isSaved = wishlist.includes(productId);
+    heart.classList.toggle("fa-solid", isSaved);
+    heart.classList.toggle("fa-regular", !isSaved);
+    heart.setAttribute("aria-label", isSaved ? "Remove from wishlist" : "Add to wishlist");
+
+    heart.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const currentWishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      const productIndex = currentWishlist.indexOf(productId);
+      if (productIndex === -1) {
+        currentWishlist.push(productId);
+      } else {
+        currentWishlist.splice(productIndex, 1);
+      }
+      localStorage.setItem("wishlist", JSON.stringify(currentWishlist));
+      const saved = currentWishlist.includes(productId);
+      heart.classList.toggle("fa-solid", saved);
+      heart.classList.toggle("fa-regular", !saved);
+      heart.setAttribute(
+        "aria-label",
+        saved ? "Remove from wishlist" : "Add to wishlist",
+      );
+    });
   });
-});
+}

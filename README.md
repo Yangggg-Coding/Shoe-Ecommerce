@@ -5,6 +5,9 @@ A beginner e-commerce website built with HTML, CSS, and JavaScript. This project
 ## What it does
 
 - Displays a grid of shoe products, generated dynamically from a JavaScript array (no hardcoded HTML per product)
+- Searches the catalog by shoe name, brand, category, or audience
+- Offers mobile navigation, responsive product layouts, and interactive size/quantity selection
+- Saves and removes wishlist items and keeps cart selections in `localStorage`
 - Lets users add products to a shopping cart
 - Cart page shows item quantity, lets users increase or decrease amounts, and removes items at zero
 - Cart data persists across page reloads using `localStorage`

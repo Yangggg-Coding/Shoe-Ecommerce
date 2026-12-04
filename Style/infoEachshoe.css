@@ -96,7 +96,8 @@ body {
 }
 
 .left-flex p,
-.left-flex i {
+.left-flex i,
+.left-flex .size-option {
   display: grid;
   width: 42px;
   height: 42px;
@@ -125,7 +126,14 @@ body {
     color 0.2s ease;
 }
 
-.left-flex p:hover {
+.left-flex .size-option {
+  padding: 0;
+  color: #171717;
+  font: inherit;
+}
+
+.left-flex .size-option:hover,
+.left-flex .size-option.is-selected {
   background-color: black;
   color: white;
 }
@@ -135,11 +143,22 @@ body {
   color: white;
 }
 
-.left-hero span {
+.left-hero > span {
   display: block;
   margin-bottom: 24px;
   font-size: 2rem;
   font-weight: 700;
+}
+
+.left-hero .quantity {
+  min-width: 24px;
+  text-align: center;
+}
+
+.cart-feedback {
+  flex-basis: 100%;
+  color: #4f664b;
+  font-size: 0.82rem;
 }
 
 .left-flex button {

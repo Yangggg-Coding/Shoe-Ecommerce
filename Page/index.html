@@ -24,15 +24,17 @@
       </a>
       <nav>
         <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="#">Brands</a></li>
-          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#categories">Brands</a></li>
+          <li><a href="#new-arrivals">New Arrivals</a></li>
           <li><a href="Allproduct.html">Sales</a></li>
-          <li><a href="#">Reviews</a></li>
-          <li><a href="#">About Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#about">About Us</a></li>
         </ul>
       </nav>
-      <i class="fa-solid fa-circle-user"></i>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
     </header>
     <main>
       <section class="hero" id="home">
@@ -44,10 +46,8 @@
               Technology, style, and comfort for every step. Choose the best
               pair for your rhythm of life.
             </p>
-            <a href="Allproduct.html">
-              <button class="hero-left-btn2">View Catalog</button></a
-            >
-            <button class="hero-left-btn3">New Arrivals</button>
+            <a class="hero-left-btn2" href="Allproduct.html">View Catalog</a>
+            <a class="hero-left-btn3" href="#new-arrivals">New Arrivals</a>
           </div>
           <div class="hero-right">
             <div>
@@ -63,7 +63,7 @@
               <img src="../Image/original.png" alt="" />
               <p>Original Products<br />Quality guaranteed</p>
             </div>
-            <nav class="under-hero-right">
+            <nav class="under-hero-right" id="reviews" aria-label="Customer reviews">
               <img src="../Image/customer1.jpg" alt="" />
               <img src="../Image/customer2.jpg" alt="" />
               <img src="../Image/customer3.jpg" alt="" />
@@ -83,38 +83,38 @@
       </section>
 
       <section class="sec-hero">
-        <div class="search-bar">
+        <form class="search-bar" action="Allproduct.html" role="search">
           <img
             class="search-icon"
             src="../Image/search.png"
             alt="Search Icon"
           />
-          <input type="text" placeholder="Enter what you want to see" />
-          <button class="search-btn">
-            <img src="../Image/search.png" alt="Search" />
+          <input name="q" type="search" placeholder="Search shoes, brands, or styles" aria-label="Search products" />
+          <button class="search-btn" type="submit" aria-label="Search products">
+            <img src="../Image/search.png" alt="" />
           </button>
-        </div>
-        <div class="sec-hero-left">
-          <div>
+        </form>
+        <div class="sec-hero-left" id="categories">
+          <a href="Allproduct.html?q=running"><div>
             <img src="../Image/running-man.png" alt="" />
             <p>Running</p>
-          </div>
-          <div>
+          </div></a>
+          <a href="Allproduct.html?q=basketball"><div>
             <img src="../Image/basket-ball.png" alt="" />
             <p>Basketball</p>
-          </div>
-          <div>
+          </div></a>
+          <a href="Allproduct.html?q=football"><div>
             <img src="../Image/football.png" alt="" />
             <p>Football</p>
-          </div>
-          <div>
+          </div></a>
+          <a href="Allproduct.html?q=training"><div>
             <img src="../Image/dumbbell.png" alt="" />
             <p>Training</p>
-          </div>
-          <div>
+          </div></a>
+          <a href="Allproduct.html?q=lifestyle"><div>
             <img src="../Image/health.png" alt="" />
             <p>Lifestyle</p>
-          </div>
+          </div></a>
           <a href="Allproduct.html">
             <div class="category-item">
               <img src="../Image/options-lines.png" alt="All Categories" />
@@ -124,7 +124,7 @@
         </div>
       </section>
 
-      <section class="thrid-hero">
+      <section class="thrid-hero" id="new-arrivals">
         <div class="third-top">
           <h3>BEST SELLERS</h3>
           <a href="Allproduct.html"
@@ -388,7 +388,7 @@
         </div>
       </section>
     </main>
-    <footer class="footer">
+    <footer class="footer" id="about">
       <div class="footer-container">
         <div class="footer-logo">
           <div class="logo">
@@ -416,11 +416,11 @@
           <div>
             <h4>CATALOG</h4>
 
-            <a href="#">Running</a>
-            <a href="#">Basketball</a>
-            <a href="#">Football</a>
-            <a href="#">Training</a>
-            <a href="#">Lifestyle</a>
+            <a href="Allproduct.html?q=running">Running</a>
+            <a href="Allproduct.html?q=basketball">Basketball</a>
+            <a href="Allproduct.html?q=football">Football</a>
+            <a href="Allproduct.html?q=training">Training</a>
+            <a href="Allproduct.html?q=lifestyle">Lifestyle</a>
           </div>
 
           <div>
@@ -461,5 +461,6 @@
         });
       });
     </script>
+    <script src="../Script/navigation.js" defer></script>
   </body>
 </html>

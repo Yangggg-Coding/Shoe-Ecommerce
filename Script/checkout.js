@@ -4,6 +4,7 @@ import { cart } from "./cart.js";
 function checkout() {
   let cartContainer = document.getElementById("js-cart-item");
   let productCounts = {};
+  const cartSizes = JSON.parse(localStorage.getItem("cartSizes")) || {};
 
   // Count how many times each product was added to the cart.
   for (let i = 0; i < cart.length; i++) {
@@ -34,7 +35,7 @@ function checkout() {
               <div class="product-info">
                 <div>
                   <h3>${product.Name}</h3>
-                  <p>Black / White &nbsp; · &nbsp; Size 42</p>
+                  <p>Black / White &nbsp; · &nbsp; Size ${cartSizes[product.Id] || "42"}</p>
                 </div>
                 <strong>$${product.price}</strong>
                 <div class="quantity-control">

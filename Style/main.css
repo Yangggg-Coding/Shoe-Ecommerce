@@ -31,6 +31,7 @@
   line-height: 1;
 }
 .hero-left-btn2 {
+  display: inline-block;
   margin-top: 20px;
   border: 0px;
   border-radius: 20px;
@@ -39,9 +40,11 @@
   background-color: black;
   cursor: pointer;
   transition: all 0.5s ease;
+  text-decoration: none;
 }
 
 .hero-left-btn3 {
+  display: inline-block;
   margin-top: 20px;
   border: 0px;
   border-radius: 20px;
@@ -50,6 +53,7 @@
   background-color: rgb(255, 252, 252);
   cursor: pointer;
   transition: all 0.5s ease;
+  text-decoration: none;
 }
 
 .hero-left-btn2:hover {
@@ -528,7 +532,29 @@
 
 @media (max-width: 680px) {
   .hero {
-    min-height: 440px;
+    min-height: 0;
+  }
+
+  .hero-text {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: auto;
+    padding: 24px 18px;
+    transform: none;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero-right {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .under-hero-right {
+    margin-top: 0;
+    flex-wrap: wrap;
   }
 
   .hero-left h1 {
@@ -593,13 +619,11 @@
 @media (max-width: 480px) {
   .hero {
     width: calc(100% - 20px);
-    min-height: 390px;
+    min-height: 0;
   }
 
   .hero-text {
-    left: 18px;
-    right: 18px;
-    top: 50%;
+    padding: 20px 14px;
   }
 
   .hero-left p {
@@ -645,5 +669,9 @@
   .flex-4 {
     flex-direction: column;
     gap: 12px;
+  }
+
+  .flex-4 div {
+    flex-wrap: wrap;
   }
 }
