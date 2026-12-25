@@ -10,16 +10,16 @@ savedProducts.forEach((product) => {
     <div
       class="hero-text js-product-container"
         data-product-id="${product.Id}"
-    >        
+    >
       <img src="${product.Image}" alt="${product.Name}" />
       <button type="button" data-product-id="${product.Id}" class="fa-solid fa-heart product-heart js-product-heart" title="Remove from wishlist" aria-label="Remove ${product.Name} from wishlist"></button>
-      <h4>${product.Name}</h4>  
+      <h4>${product.Name}</h4>
       <span>1 Color</span>
-    </div> 
+    </div>
      <div class='price'>
-        <p>$${product.price}</p>        
+        <p>$${product.price}</p>
         <button data-product-id="${product.Id}"  class='js-addTocart'>Add to Cart</button>
-      </div>  
+      </div>
   </div>   `;
 });
 
