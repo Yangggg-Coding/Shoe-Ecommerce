@@ -11,6 +11,7 @@ A beginner e-commerce website built with HTML, CSS, and JavaScript. This project
 - Lets users add products to a shopping cart
 - Cart page shows item quantity, lets users increase or decrease amounts, and removes items at zero
 - Cart data persists across page reloads using `localStorage`
+- Checkout validates required contact, shipping, and card fields in the browser, applies the `STEP10` demo promo code, and displays a simulated order confirmation
 - Responsive layout with a nav bar, icons via Font Awesome, and Google Fonts (Poppins)
 
 ## Tech used
@@ -35,7 +36,7 @@ Product data lives in a single array (`data.js`). Each product is an object with
 
 ## Status
 
-Work in progress. Currently a personal learning project, not connected to real payment processing or a backend.
+Work in progress. Currently a personal learning project, not connected to real payment processing or a backend. Checkout is a front-end demo only: it does not transmit or store card details, authorize payment, or create a real order. Use `STEP10` at checkout for 10% off the subtotal.
 
 ## Planned next steps
 

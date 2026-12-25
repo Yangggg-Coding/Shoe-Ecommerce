@@ -219,8 +219,17 @@ input::placeholder {
   right: 14px;
   color: #8d8982;
 }
+#card-details[hidden] {
+  display: none;
+}
 .compact-row {
   max-width: 50%;
+}
+.payment-disclaimer {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 16px;
 }
 
 .place-order {
@@ -245,11 +254,41 @@ input::placeholder {
   background: #4d5142;
   transform: translateY(-2px);
 }
+.place-order:disabled,
+.promo-code button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.place-order:disabled:hover {
+  background: var(--ink);
+  transform: none;
+}
 .terms {
   color: #918d85;
   font-size: 11px;
   margin-top: 14px;
   text-align: center;
+}
+.checkout-message {
+  min-height: 18px;
+  color: #425b32;
+  font-size: 13px;
+  margin-top: 12px;
+  text-align: center;
+}
+.checkout-message[data-status="error"],
+.promo-message[data-status="error"] {
+  color: #ef9b88;
+}
+.empty-cart {
+  border-top: 1px solid #3d4038;
+  color: #c4c5bd;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 18px 0;
+}
+.empty-cart a {
+  color: var(--accent);
 }
 
 .order-summary {
@@ -358,6 +397,9 @@ input::placeholder {
   cursor: pointer;
   font-size: 12px;
   font-weight: 700;
+}
+.promo-code button:disabled {
+  color: #222;
 }
 .promo-message {
   min-height: 16px;
