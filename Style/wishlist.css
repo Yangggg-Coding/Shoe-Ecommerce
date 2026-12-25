@@ -43,6 +43,18 @@ body {
 
 #js-wishlish > div {
   min-width: 0;
+  padding: 12px;
+  background: #fffdfa;
+  border: 1px solid #e8e2d9;
+  border-radius: 20px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+#js-wishlish > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(23, 23, 23, 0.08);
 }
 
 #js-wishlish .hero-text {
@@ -55,7 +67,7 @@ body {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 14px;
   background: #e7e1d8;
   transition: transform 0.3s ease;
 }
