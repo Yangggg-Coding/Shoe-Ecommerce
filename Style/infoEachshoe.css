@@ -9,18 +9,20 @@ body {
   font-family: "Poppins", sans-serif;
   color: #171717;
   background: #f7f7f5;
+  overflow-x: clip;
 }
 
 #js-all {
-  max-width: 1180px;
+  width: min(calc(100% - 32px), 1180px);
   margin: 0 auto;
 }
 
 .hero-flex {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 80px;
-  padding: 42px;
+  gap: clamp(24px, 6vw, 80px);
+  padding: clamp(18px, 4vw, 42px);
   background: #ffffff;
   border: 1px solid #e8e8e5;
   border-radius: 8px;
@@ -29,7 +31,7 @@ body {
 
 .hero-text img {
   display: block;
-  width: 500px;
+  width: 100%;
   max-width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
@@ -38,7 +40,7 @@ body {
 }
 
 .left-hero {
-  flex: 1;
+  min-width: 0;
   line-height: 1.6;
 }
 
@@ -77,6 +79,7 @@ body {
 .star {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 4px;
   margin-bottom: 30px;
 }
@@ -182,7 +185,7 @@ body {
 }
 
 #js-all > section:not(:first-child) {
-  padding: 42px 0;
+  padding: clamp(28px, 5vw, 42px) 0;
   border-bottom: 1px solid #deded9;
 }
 
@@ -257,13 +260,17 @@ body {
     padding: 90px 18px 40px;
   }
 
-  .hero-flex {
-    display: block;
-    padding: 20px;
+  #js-all {
+    width: 100%;
   }
 
-  .hero-text img {
-    width: 100%;
+  .hero-flex {
+    display: block;
+    padding: clamp(16px, 4vw, 28px);
+  }
+
+  .hero-text > img:first-child {
+    max-height: 65vh;
   }
 
   .left-hero {
@@ -272,5 +279,33 @@ body {
 
   #js-all > section:nth-child(3) {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .mini-post {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .mini-post img {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    margin: 12px 0 0;
+  }
+
+  .left-flex {
+    gap: 8px;
+  }
+
+  .left-flex button {
+    flex: 1 1 100%;
   }
 }

@@ -5,9 +5,10 @@
 }
 
 body {
-  padding-top: 96px;
+  padding-top: clamp(76px, 8vw, 96px);
   font-family: "Poppins", sans-serif;
   color: #171717;
+  overflow-x: clip;
 }
 
 .navbar {
@@ -18,6 +19,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   transform: translateX(-50%);
   padding: 12px 22px;
   background: rgba(250, 248, 244, 0.92);
@@ -46,7 +48,7 @@ body {
   display: flex;
   list-style: none;
   align-items: center;
-  gap: 28px;
+  gap: clamp(10px, 2vw, 28px);
 }
 
 .menu-toggle {
@@ -124,7 +126,7 @@ body {
 
 @media (max-width: 760px) {
   body {
-    padding-top: 82px;
+    padding-top: 78px;
   }
 
   .navbar {
@@ -156,9 +158,7 @@ body {
     height: 30px;
     font-size: 13px;
   }
-}
 
-@media (max-width: 520px) {
   .navbar nav:not(.is-open) {
     display: none;
   }

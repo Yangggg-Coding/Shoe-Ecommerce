@@ -147,8 +147,17 @@ body {
   }
 
   #js-wishlish {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+    gap: 24px 12px;
+  }
+
+  #js-wishlish .hero-text h4 {
+    font-size: 0.9rem;
+  }
+
+  #js-wishlish .price button {
+    padding: 8px 10px;
+    white-space: nowrap;
   }
 }
 

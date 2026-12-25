@@ -24,6 +24,7 @@ body {
 }
 
 .checkout-page {
+  width: 100%;
   max-width: 1240px;
   margin: 0 auto;
   padding: 42px 32px 90px;
@@ -64,9 +65,15 @@ body {
 
 .checkout-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(min(100%, 360px), 0.85fr);
   gap: clamp(48px, 7vw, 104px);
   align-items: start;
+}
+
+.checkout-form,
+.order-summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .section-intro {
@@ -337,7 +344,7 @@ input::placeholder {
 .product-info {
   display: grid;
   flex: 1;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 9px;
   min-width: 0;
 }
@@ -390,6 +397,7 @@ input::placeholder {
 }
 .promo-code button {
   width: 76px;
+  min-height: 43px;
   border: 0;
   border-radius: 3px;
   background: var(--accent);
@@ -513,6 +521,9 @@ input::placeholder {
   }
   .order-summary {
     padding: 22px 18px;
+  }
+  .checkout-layout {
+    gap: 30px;
   }
   .product-image {
     flex-basis: 70px;
