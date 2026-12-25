@@ -10,10 +10,10 @@
     url("../Image/homepagePoster.jpg");
   background-size: cover;
   background-position: center, 65% center;
-  min-height: clamp(420px, 42vw, 540px);
+  min-height: clamp(500px, 48vw, 650px);
   border: 1px solid rgba(23, 23, 23, 0.08);
   border-radius: 24px;
-  width: min(90%, 1240px);
+  width: min(96%, 1500px);
   margin: 0 auto;
   align-items: center;
   justify-content: center;
@@ -40,7 +40,7 @@
 
 .hero-left h1 {
   max-width: 600px;
-  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
   line-height: 1.08;
   letter-spacing: -0.035em;
 }
@@ -49,7 +49,8 @@
   margin-top: 24px;
   border: 0px;
   border-radius: 999px;
-  padding: 12px 18px;
+  padding: 14px 22px;
+  font-size: 16px;
   color: white;
   background-color: black;
   cursor: pointer;
@@ -62,7 +63,8 @@
   margin-top: 20px;
   border: 0px;
   border-radius: 999px;
-  padding: 12px 18px;
+  padding: 14px 22px;
+  font-size: 16px;
   color: rgb(0, 0, 0);
   background-color: rgb(255, 252, 252);
   cursor: pointer;
@@ -80,27 +82,27 @@
 }
 .hero-left p {
   max-width: 440px;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.6;
 }
 .hero-right {
   display: flex;
-  flex: 0 1 285px;
-  max-width: 285px;
+  flex: 0 1 330px;
+  max-width: 330px;
   flex-direction: column;
   gap: 15px;
 }
 .hero-right > div:not(.under-hero-right) {
   background-color: rgb(255, 255, 255);
   color: rgb(0, 0, 0);
-  padding: 11px 14px;
+  padding: 15px 18px;
   text-align: left;
   border-radius: 12px;
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -109,7 +111,7 @@
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
 }
 .hero-right img {
-  width: 26px;
+  width: 32px;
 }
 .under-hero-right {
   justify-content: space-between;
@@ -119,11 +121,11 @@
   gap: 12px;
   flex-wrap: wrap;
   background-color: white;
-  padding: 12px 14px;
+  padding: 15px 18px;
   border: 1px solid rgba(23, 23, 23, 0.06);
   border-radius: 14px;
   color: #77736c;
-  font-size: 12px;
+  font-size: 14px;
 }
 .review-rating {
   display: flex;
@@ -132,7 +134,7 @@
   color: #171717;
 }
 .review-rating strong {
-  font-size: 15px;
+  font-size: 18px;
 }
 .review-rating span {
   color: #e6a921;
@@ -157,7 +159,7 @@
 
 .search-bar input {
   width: 100%;
-  padding: 15px 60px 15px 45px;
+  padding: 17px 60px 17px 45px;
   border-radius: 30px;
   border: 1px solid #ccc;
   outline: none;
@@ -203,15 +205,15 @@
   display: flex;
   align-items: center;
   background-color: #f9f6ee;
-  padding: 10px;
+  padding: 12px;
   border-radius: 20px;
 }
 .sec-hero-left p {
-  font-size: 13px;
+  font-size: 14px;
   margin-left: 10px;
 }
 .sec-hero-left img {
-  width: 20px;
+  width: 24px;
 }
 .sec-hero-left div:hover {
   transform: translateY(-1px);
@@ -224,7 +226,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin: 20px clamp(16px, 5.5vw, 70px);
+  margin: 28px clamp(20px, 5vw, 80px);
   text-align: center;
 }
 .third-top img {
@@ -247,8 +249,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 20px);
-  width: min(calc(100% - 32px), 1160px);
-  margin: 0 auto 50px;
+  width: min(calc(100% - 40px), 1380px);
+  margin: 0 auto 64px;
 }
 
 .flex-product > a {
@@ -263,13 +265,13 @@
 .third-product {
   display: flex;
   height: 100%;
-  min-height: 270px;
+  min-height: 340px;
   flex-direction: column;
   width: 100%;
   min-width: 0;
   background: #f9f6ee;
   border-radius: 20px;
-  padding: 15px;
+  padding: 18px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -281,7 +283,7 @@
 
 .third-product img {
   width: 100%;
-  height: 160px;
+  height: 210px;
   border-radius: 12px;
   background: #fff;
   object-fit: contain;
@@ -292,7 +294,7 @@
   display: -webkit-box;
   min-height: 2.8em;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
   margin: 14px 0;
@@ -312,7 +314,7 @@
   color: black;
 }
 .third-price p {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
   margin: 0;
 }
@@ -330,7 +332,7 @@
 
 .rating span,
 .size {
-  font-size: 13px;
+  font-size: 14px;
   color: #666;
 }
 .third-price .size {
@@ -539,7 +541,7 @@
 
 @media (max-width: 900px) {
   .hero {
-    min-height: 580px;
+    min-height: 640px;
   }
 
   .hero-text {
