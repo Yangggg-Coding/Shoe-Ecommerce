@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="View and manage your saved Sneaker Step shoes." />
+    <meta property="og:title" content="Wishlist | Sneaker Step" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -26,7 +28,10 @@
       <h2>Wishlist</h2>
       <div>
         <i class="fa-regular fa-heart"></i>
-        <a href="CheckOut.html"> <i class="fa-solid fa-cart-arrow-down"></i></a>
+        <a href="CheckOut.html" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-arrow-down" aria-hidden="true"></i>
+          <span class="js-cart-count" aria-label="0 items in cart">0</span>
+        </a>
       </div>
     </header>
 
@@ -36,7 +41,7 @@
           <p>Saved for later</p>
           <h1>Your favorites</h1>
         </div>
-        <div id="js-wishlish"></div>
+        <div id="js-wishlist"></div>
       </section>
     </main>
 
@@ -68,31 +73,11 @@
           <div>
             <h4>CATALOG</h4>
 
-            <a href="#">Running</a>
-            <a href="#">Basketball</a>
-            <a href="#">Football</a>
-            <a href="#">Training</a>
-            <a href="#">Lifestyle</a>
-          </div>
-
-          <div>
-            <h4>CUSTOMER</h4>
-
-            <a href="#">Track Order</a>
-            <a href="#">Returns & Refunds</a>
-            <a href="#">Size Guide</a>
-            <a href="#">Membership</a>
-            <a href="#">Gift Cards</a>
-          </div>
-
-          <div>
-            <h4>COMPANY</h4>
-
-            <a href="#">About Us</a>
-            <a href="#">Technology</a>
-            <a href="#">Blog</a>
-            <a href="#">Careers</a>
-            <a href="#">Contact Us</a>
+            <a href="Allproduct.html?q=running">Running</a>
+            <a href="Allproduct.html?q=basketball">Basketball</a>
+            <a href="Allproduct.html?q=football">Football</a>
+            <a href="Allproduct.html?q=training">Training</a>
+            <a href="Allproduct.html?q=lifestyle">Lifestyle</a>
           </div>
 
           <div>
@@ -107,5 +92,6 @@
       </div>
     </footer>
   </body>
-  <script type="module" src="../Script/wishlish.js"></script>
+  <script type="module" src="../Script/cart.js"></script>
+  <script type="module" src="../Script/wishlist.js"></script>
 </html>

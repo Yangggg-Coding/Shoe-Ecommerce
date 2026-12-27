@@ -24,8 +24,11 @@
       </a>
       <h2>Check Out</h2>
       <div>
-        <a href="WishList.html"><i class="fa-regular fa-heart"></i></a>
-        <a href="CheckOut.html"> <i class="fa-solid fa-cart-arrow-down"></i></a>
+        <a href="WishList.html" aria-label="Wishlist"><i class="fa-regular fa-heart" aria-hidden="true"></i></a>
+        <a href="CheckOut.html" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-arrow-down" aria-hidden="true"></i>
+          <span class="js-cart-count" aria-label="0 items in cart">0</span>
+        </a>
       </div>
     </header>
 
@@ -46,7 +49,7 @@
           <div class="section-intro">
             <p class="eyebrow">Almost yours</p>
             <h1 id="checkout-title">Finish your order.</h1>
-            <p>Complete your details and we will get your new pair moving.</p>
+            <p>This checkout is a front-end demo. It does not submit or save an order.</p>
           </div>
 
           <form id="checkout-form" novalidate>
@@ -111,82 +114,10 @@
             </fieldset>
 
             <fieldset>
-              <legend><span>03</span> Payment</legend>
-              <div class="payment-options">
-                <label class="payment-option">
-                  <input type="radio" name="payment" value="card" checked />
-                  <i class="fa-regular fa-credit-card"></i>
-                  <span>Card</span>
-                </label>
-                <label class="payment-option">
-                  <input type="radio" name="payment" value="paypal" />
-                  <i class="fa-brands fa-paypal"></i>
-                  <span>PayPal</span>
-                </label>
-                <label class="payment-option">
-                  <input type="radio" name="payment" value="apple" />
-                  <i class="fa-brands fa-apple-pay"></i>
-                  <span>Apple Pay</span>
-                </label>
-              </div>
-              <div id="card-details">
-                <div class="field-row">
-                  <label>
-                    Card number
-                    <div class="input-icon">
-                      <input
-                        id="card-number"
-                        type="text"
-                        inputmode="numeric"
-                        autocomplete="cc-number"
-                        placeholder="1234 5678 9012 3456"
-                        required
-                      />
-                      <i class="fa-regular fa-credit-card"></i>
-                    </div>
-                  </label>
-                  <label>
-                    Name on card
-                    <input
-                      id="card-name"
-                      type="text"
-                      autocomplete="cc-name"
-                      placeholder="Alex Morgan"
-                      required
-                    />
-                  </label>
-                </div>
-                <div class="field-row compact-row">
-                  <label>
-                    Expiry date
-                    <input
-                      id="card-expiry"
-                      type="text"
-                      inputmode="numeric"
-                      autocomplete="cc-exp"
-                      placeholder="MM / YY"
-                      required
-                    />
-                  </label>
-                  <label>
-                    Security code
-                    <div class="input-icon">
-                      <input
-                        id="card-cvc"
-                        type="text"
-                        inputmode="numeric"
-                        autocomplete="cc-csc"
-                        placeholder="CVC"
-                        required
-                      />
-                      <i class="fa-regular fa-circle-question"></i>
-                    </div>
-                  </label>
-                </div>
-              </div>
+              <legend><span>03</span> Demo order</legend>
               <p class="payment-disclaimer">
-                Demo only: payment options are simulated. No payment is processed,
-                and card details are not sent or saved.
+                No payment details are requested. Placing an order only displays a
+                local demo confirmation; nothing is sent to a server.
               </p>
             </fieldset>
 
@@ -205,39 +136,6 @@
           </div>
           <h2 id="summary-title">Order summary</h2>
           <div id="js-cart-item"></div>
-
-          <!--    <div class="cart-item" data-price="89">
-            <div class="product-image">
-              <img
-                src="../Image/Nike/nike1.jpg"
-                alt="Nike Air sneaker in white"
-              />
-            </div>
-            <div class="product-info">
-              <div>
-                <h3>Air Max Pulse</h3>
-                <p>White / Silver &nbsp; · &nbsp; Size 41</p>
-              </div>
-              <strong>$89</strong>
-              <div class="quantity-control">
-                <button
-                  type="button"
-                  class="quantity-button"
-                  aria-label="Decrease quantity"
-                >
-                  −
-                </button>
-                <span class="quantity">1</span>
-                <button
-                  type="button"
-                  class="quantity-button"
-                  aria-label="Increase quantity"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-          </div> -->
 
           <div class="promo-code">
             <input id="promo-input" type="text" placeholder="Promo code (try STEP10)" aria-label="Promo code" autocomplete="off" maxlength="20" />
@@ -304,31 +202,11 @@
           <div>
             <h4>CATALOG</h4>
 
-            <a href="#">Running</a>
-            <a href="#">Basketball</a>
-            <a href="#">Football</a>
-            <a href="#">Training</a>
-            <a href="#">Lifestyle</a>
-          </div>
-
-          <div>
-            <h4>CUSTOMER</h4>
-
-            <a href="#">Track Order</a>
-            <a href="#">Returns & Refunds</a>
-            <a href="#">Size Guide</a>
-            <a href="#">Membership</a>
-            <a href="#">Gift Cards</a>
-          </div>
-
-          <div>
-            <h4>COMPANY</h4>
-
-            <a href="#">About Us</a>
-            <a href="#">Technology</a>
-            <a href="#">Blog</a>
-            <a href="#">Careers</a>
-            <a href="#">Contact Us</a>
+            <a href="Allproduct.html?q=running">Running</a>
+            <a href="Allproduct.html?q=basketball">Basketball</a>
+            <a href="Allproduct.html?q=football">Football</a>
+            <a href="Allproduct.html?q=training">Training</a>
+            <a href="Allproduct.html?q=lifestyle">Lifestyle</a>
           </div>
 
           <div>
@@ -343,5 +221,6 @@
       </div>
     </footer>
   </body>
+  <script type="module" src="../Script/cart.js"></script>
   <script type="module" src="../Script/checkout.js"></script>
 </html>

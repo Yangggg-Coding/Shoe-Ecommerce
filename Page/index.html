@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Browse sneakers for sport and everyday style at Sneaker Step. Explore our shoe catalog and find your next pair." />
+    <meta property="og:title" content="Sneaker Step | Made for every move" />
+    <meta property="og:description" content="Find sneakers for sport and everyday style." />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
       rel="stylesheet"
@@ -32,6 +35,13 @@
           <li><a href="#about">About Us</a></li>
         </ul>
       </nav>
+      <div class="nav-actions">
+        <a href="WishList.html" aria-label="Wishlist"><i class="fa-regular fa-heart" aria-hidden="true"></i></a>
+        <a href="CheckOut.html" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-arrow-down" aria-hidden="true"></i>
+          <span class="js-cart-count" aria-label="0 items in cart">0</span>
+        </a>
+      </div>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
@@ -197,7 +207,7 @@
             <a href="Allproduct.html">
               <div class="shop-btn">
                 <p>Shop Now</p>
-                <img src="/Image/next.png" alt="" /></div
+                <img src="../Image/next.png" alt="" /></div
             ></a>
           </div>
         </div>
@@ -315,21 +325,7 @@
           <div>
             <h4>CUSTOMER</h4>
 
-            <a href="#">Track Order</a>
-            <a href="#">Returns & Refunds</a>
-            <a href="#">Size Guide</a>
-            <a href="#">Membership</a>
-            <a href="#">Gift Cards</a>
-          </div>
-
-          <div>
-            <h4>COMPANY</h4>
-
-            <a href="#">About Us</a>
-            <a href="#">Technology</a>
-            <a href="#">Blog</a>
-            <a href="#">Careers</a>
-            <a href="#">Contact Us</a>
+            <a href="mailto:info@aerostep.com">Contact us</a>
           </div>
 
           <div>
@@ -344,6 +340,7 @@
       </div>
     </footer>
     <script type="module" src="../Script/home.js"></script>
+    <script type="module" src="../Script/cart.js"></script>
     <script src="../Script/navigation.js" defer></script>
   </body>
 </html>
