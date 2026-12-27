@@ -1,4 +1,4 @@
-export const products = [
+const productData = [
   // --- MEN'S COLLECTION (1-12) ---
   {
     Id: 1,
@@ -487,3 +487,11 @@ export const products = [
     price: "1850",
   },
 ];
+
+const availableSizes = [39, 40, 41, 42, 43];
+
+export const products = productData.map((product) => ({
+  ...product,
+  price: Number(product.price),
+  variants: availableSizes.map((size) => ({ size, stock: 5 })),
+}));
