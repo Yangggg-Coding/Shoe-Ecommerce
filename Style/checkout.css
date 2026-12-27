@@ -180,56 +180,6 @@ input::placeholder {
   accent-color: var(--ink);
 }
 
-.payment-options {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 20px;
-}
-.payment-option {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 46px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  color: #77736c;
-  cursor: pointer;
-  font-size: 12px;
-  transition: all 0.2s;
-}
-.payment-option input {
-  display: none;
-}
-.payment-option i {
-  font-size: 16px;
-}
-.payment-option.is-selected,
-.payment-option:has(input:checked) {
-  border-color: var(--ink);
-  background: #fff;
-  color: var(--ink);
-  box-shadow: inset 0 -3px 0 var(--accent);
-}
-.input-icon {
-  position: relative;
-}
-.input-icon input {
-  padding-right: 42px;
-}
-.input-icon i {
-  position: absolute;
-  top: 24px;
-  right: 14px;
-  color: #8d8982;
-}
-#card-details[hidden] {
-  display: none;
-}
-.compact-row {
-  max-width: 50%;
-}
 .payment-disclaimer {
   color: var(--muted);
   font-size: 11px;
@@ -506,16 +456,6 @@ input::placeholder {
   .three-columns {
     grid-template-columns: 1fr;
     gap: 0;
-  }
-  .compact-row {
-    max-width: none;
-  }
-  .payment-options {
-    grid-template-columns: 1fr;
-  }
-  .payment-option {
-    justify-content: flex-start;
-    padding: 0 16px;
   }
   .order-summary {
     padding: 22px 18px;
