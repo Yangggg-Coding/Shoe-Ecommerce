@@ -23,6 +23,9 @@ function displayAllProduct(search = "") {
       <div
         class="hero-text js-product-container"
           data-product-id="${shoe.Id}"
+          role="link"
+          tabindex="0"
+          aria-label="View ${shoe.Name} details"
       >        
         <img src="${shoe.Image}" alt="${shoe.Name}" />
         <button type="button" data-product-id="${shoe.Id}" class="fa-regular fa-heart product-heart js-product-heart" title="Add to wishlist" aria-label="Add ${shoe.Name} to wishlist"></button>
@@ -43,13 +46,18 @@ function displayAllProduct(search = "") {
     : "No shoes match your search. Try another name, brand, or style.";
 
   document.querySelectorAll(".js-product-container").forEach((product) => {
-    product.addEventListener("click", () => {
-      localStorage.setItem("productID", product.dataset.productId);
-      window.location.href = "Infor-Each-product.html";
+    const openProduct = () => {
+      window.location.href = `Infor-Each-product.html?id=${product.dataset.productId}`;
+    };
+    product.addEventListener("click", openProduct);
+    product.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        openProduct();
+      }
     });
   });
 
-  addtocart();
+  attachAddToCartHandlers();
   addWishlistListeners();
 }
 
@@ -57,8 +65,7 @@ searchInput.value = initialSearch;
 displayAllProduct(initialSearch);
 searchInput.addEventListener("input", () => displayAllProduct(searchInput.value));
 
-//add to cart
-export function addtocart() {
+function attachAddToCartHandlers() {
   document.querySelectorAll(".js-addTocart").forEach((addtoCart) => {
     addtoCart.addEventListener("click", () => {
       const productId = Number(addtoCart.dataset.productId);

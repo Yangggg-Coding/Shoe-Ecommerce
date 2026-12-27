@@ -3,8 +3,10 @@ import { addToCart } from "./cart.js";
 
 const productContainer = document.getElementById("js-all");
 const params = new URLSearchParams(window.location.search);
-const storedProductId = Number(localStorage.getItem("productID"));
-const productId = Number(params.get("id")) || storedProductId;
+const storedProductId = params.has("id")
+  ? NaN
+  : Number(localStorage.getItem("productID"));
+const productId = params.has("id") ? Number(params.get("id")) : storedProductId;
 const product = products.find((item) => item.Id === productId);
 
 if (!product) {

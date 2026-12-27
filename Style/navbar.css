@@ -124,7 +124,7 @@ body {
   display: block;
 }
 
-.navbar > div a:has(.js-cart-count) {
+.navbar > div .cart-link {
   position: relative;
 }
 

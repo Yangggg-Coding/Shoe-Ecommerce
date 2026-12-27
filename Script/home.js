@@ -13,7 +13,7 @@ bestSellerGrid.innerHTML = products
   .slice(0, 6)
   .map(
     (product) => `
-      <a href="Infor-Each-product.html" data-product-id="${product.Id}">
+      <a href="Infor-Each-product.html?id=${product.Id}">
         <div class="third-product">
           <img src="${localImages[product.Id] || product.Image}" alt="${product.Name}" loading="lazy" />
           <h6>${product.Name}</h6>
@@ -37,9 +37,3 @@ bestSellerGrid.querySelectorAll("img").forEach((image) => {
   );
 });
 
-bestSellerGrid.addEventListener("click", (event) => {
-  const productLink = event.target.closest("a[data-product-id]");
-  if (productLink) {
-    localStorage.setItem("productID", productLink.dataset.productId);
-  }
-});
