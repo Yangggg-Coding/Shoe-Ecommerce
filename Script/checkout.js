@@ -1,5 +1,6 @@
 import { products } from "../Data/data.js";
 import { cart, getCartItemCount, setCartQuantity, clearCart } from "./cart.js";
+import { calculateCartTotals } from "./checkout-utils.js";
 
 const cartContainer = document.getElementById("js-cart-item");
 const cartCount = document.querySelector(".js-item-count");
@@ -15,7 +16,6 @@ const promoInput = document.getElementById("promo-input");
 const promoButton = document.getElementById("promo-button");
 const promoMessage = document.getElementById("promo-message");
 
-const taxRate = 0.075;
 const promoCode = "STEP10";
 let promoApplied = false;
 
@@ -66,15 +66,13 @@ function renderCart() {
 }
 
 function updateSummary() {
-  const itemCount = getCartItemCount();
-  const subtotalCents = cart.reduce((total, line) => {
-    const product = products.find((item) => item.Id === line.productId);
-    return total + (product ? Math.round(product.price * 100) * line.quantity : 0);
-  }, 0);
-  const discountCents = promoApplied ? Math.round(subtotalCents * 0.1) : 0;
-  const taxableCents = subtotalCents - discountCents;
-  const taxCents = Math.round(taxableCents * taxRate);
-  const totalCents = taxableCents + taxCents;
+  const {
+    itemCount,
+    subtotalCents,
+    discountCents,
+    taxCents,
+    totalCents,
+  } = calculateCartTotals(cart, products, { promoApplied });
 
   cartCount.textContent = `${itemCount} ${itemCount === 1 ? "Item" : "Items"}`;
   subtotalElement.textContent = formatMoney(subtotalCents);

@@ -37,6 +37,7 @@ const {
   getCartItemCount,
   setCartQuantity,
 } = await import("../Script/cart.js?cart-tests");
+const { products } = await import("../Data/data.js");
 
 test("migrates the old product-id cart and size into quantity lines", () => {
   assert.deepEqual(cart, [{ productId: 1, size: 41, quantity: 3 }]);
@@ -62,4 +63,9 @@ test("removes a size line at zero and ignores invalid product or size inputs", (
   assert.equal(addToCart(1, 99), 0);
   clearCart();
   assert.deepEqual(cart, []);
+});
+
+test("exports numeric prices and size-level sample inventory", () => {
+  assert.equal(typeof products[0].price, "number");
+  assert.deepEqual(products[0].variants[0], { size: 39, stock: 5 });
 });

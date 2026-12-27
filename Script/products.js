@@ -1,5 +1,6 @@
 import { products } from "../Data/data.js";
 import { addToCart } from "./cart.js";
+import { searchProducts } from "./catalog.js";
 import { readWishlist, saveWishlist } from "./storage.js";
 
 const productGrid = document.querySelector(".heroGrid");
@@ -9,12 +10,7 @@ const initialSearch = new URLSearchParams(window.location.search).get("q") || ""
 const validProductIds = new Set(products.map((product) => product.Id));
 
 function displayAllProduct(search = "") {
-  const query = search.trim().toLowerCase();
-  const visibleProducts = products.filter((shoe) =>
-    `${shoe.Name} ${shoe.Brand} ${shoe.Category} ${shoe.Gender}`
-      .toLowerCase()
-      .includes(query),
-  );
+  const visibleProducts = searchProducts(products, search);
 
   productGrid.innerHTML = visibleProducts
     .map(
