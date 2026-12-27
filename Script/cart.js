@@ -150,6 +150,14 @@ export function getCartItemCount() {
   return cart.reduce((total, line) => total + line.quantity, 0);
 }
 
+export function getCartQuantity(productId, size) {
+  return (
+    cart.find(
+      (line) => line.productId === Number(productId) && line.size === Number(size),
+    )?.quantity || 0
+  );
+}
+
 export function updateCartCounts() {
   document.querySelectorAll(".js-cart-count").forEach((countElement) => {
     countElement.textContent = String(getCartItemCount());

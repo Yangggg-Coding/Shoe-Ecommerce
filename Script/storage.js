@@ -8,6 +8,15 @@ export function readJSON(key, fallback) {
   }
 }
 
+export function readString(key, fallback = "") {
+  try {
+    return localStorage.getItem(key) ?? fallback;
+  } catch (error) {
+    console.warn(`Could not read "${key}" from local storage.`, error);
+    return fallback;
+  }
+}
+
 export function writeJSON(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));

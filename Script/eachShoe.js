@@ -1,11 +1,12 @@
 import { products } from "../Data/data.js";
-import { addToCart } from "./cart.js";
+import { addToCart, getCartQuantity } from "./cart.js";
+import { readString } from "./storage.js";
 
 const productContainer = document.getElementById("js-all");
 const params = new URLSearchParams(window.location.search);
 const storedProductId = params.has("id")
   ? NaN
-  : Number(localStorage.getItem("productID"));
+  : Number(readString("productID"));
 const productId = params.has("id") ? Number(params.get("id")) : storedProductId;
 const product = products.find((item) => item.Id === productId);
 
@@ -88,14 +89,21 @@ if (!product) {
       (option) => Number(option.dataset.size) === getSelectedSize(),
     );
     const quantity = Number(quantityDisplay.textContent);
-    const remaining = Number(selectedOption.dataset.stock);
+    const remaining =
+      Number(selectedOption.dataset.stock) -
+      getCartQuantity(product.Id, getSelectedSize());
     quantityButtons.forEach((button) => {
       button.disabled =
         button.classList.contains("js-quantity-minus")
           ? quantity <= 1
-          : quantity >= remaining;
+          : quantity >= Math.max(remaining, 1);
     });
-    stockMessage.textContent = `${remaining} available in size ${getSelectedSize()}.`;
+    const addButton = productContainer.querySelector(".js-addTocart");
+    addButton.disabled = remaining <= 0;
+    stockMessage.textContent =
+      remaining > 0
+        ? `${remaining} available in size ${getSelectedSize()}.`
+        : `Size ${getSelectedSize()} is out of stock.`;
   };
 
   sizeOptions.forEach((option) => {

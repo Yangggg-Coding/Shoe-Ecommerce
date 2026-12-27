@@ -1,50 +1,36 @@
-# Shoe Store
+# Sneaker Step
 
-A beginner e-commerce website built with HTML, CSS, and JavaScript. This project started as a simple product page and grew into a full learning vehicle for practicing core web development concepts: dynamic rendering, DOM manipulation, and local storage.
+A responsive shoe-storefront demo built with HTML, CSS, and vanilla JavaScript modules. It includes a searchable catalog, product details, wishlist, and a local cart/checkout experience.
 
-## What it does
+## Run locally
 
-- Displays a grid of shoe products, generated dynamically from a JavaScript array (no hardcoded HTML per product)
-- Searches the catalog by shoe name, brand, category, or audience
-- Offers mobile navigation, responsive product layouts, and interactive size/quantity selection
-- Saves and removes wishlist items and keeps cart selections in `localStorage`
-- Lets users add products to a shopping cart
-- Cart page shows item quantity, lets users increase or decrease amounts, and removes items at zero
-- Cart data persists across page reloads using `localStorage`
-- Checkout validates required contact, shipping, and card fields in the browser, applies the `STEP10` demo promo code, and displays a simulated order confirmation
-- Responsive layout with a nav bar, icons via Font Awesome, and Google Fonts (Poppins)
+Install dependencies and start the Vite development server:
 
-## Tech used
+```sh
+npm install
+npm run dev
+```
 
-- HTML5
-- CSS3 (Flexbox / Grid)
-- Vanilla JavaScript (ES Modules)
-- Font Awesome (CDN)
-- Google Fonts (CDN)
-- `localStorage` for cart persistence
+Other project commands:
 
-## How the product grid works
+```sh
+npm run build
+npm run preview
+npm test
+npm run lint
+npm run format
+```
 
-Product data lives in a single array (`data.js`). Each product is an object with `Id`, `Name`, `Image`, `price`, and `category`. JavaScript loops through this array and builds the HTML for each product card automatically, so adding a new shoe means adding one object, not writing new HTML by hand.
+## Storefront behavior
 
-## How the cart works
+- Product data lives in `Data/data.js`. Product prices are numeric and each product exposes size variants with demo stock quantities.
+- Cart state is saved in `localStorage` as lines with a product ID, shoe size, and quantity. Existing carts in the former product-ID format are migrated when first loaded.
+- Wishlist IDs are validated against the current catalog before rendering.
+- Cart and wishlist state remain in the current browser only; they are not shared across devices.
+- Checkout validates contact and shipping fields, applies the `STEP10` demo promo code, and presents a local confirmation. It does not create an order or process payment.
 
-- Adding a product pushes its `Id` into a `cart` array
-- `checkout.js` counts how many times each `Id` appears, then renders one row per unique product with the correct quantity
-- Plus and minus buttons update the count and sync the `cart` array back to `localStorage`
-- Removing the last copy of an item removes its row from the page
+## Important limitations
 
-## Status
+This is not a production store. Inventory is sample data, product catalog data and customer state are client-side, and no account, order API, payment processor, or shipping integration is configured. Do not enter real payment details. A production launch needs a trusted backend, authoritative inventory/pricing, secure authentication, and a hosted payment provider flow.
 
-Work in progress. Currently a personal learning project, not connected to real payment processing or a backend. Checkout is a front-end demo only: it does not transmit or store card details, authorize payment, or create a real order. Use `STEP10` at checkout for 10% off the subtotal.
-
-## Planned next steps
-
-- Add real product images
-- Filter products by category (men, women, kids)
-- Move product data to a backend or database
-- Add user accounts
-
-## Note on AI assistance
-
-Parts of this project were built with help from Claude (Anthropic) for debugging, code review, and learning explanations.
+Some product photography is loaded from external image URLs. Replace demo images with accurate, licensed product assets before launch.
