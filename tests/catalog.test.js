@@ -3,7 +3,12 @@ import { test } from "node:test";
 import { searchProducts } from "../Script/catalog.js";
 
 const products = [
-  { Name: "Runner One", Brand: "Stride", Category: "Running", Gender: "Unisex" },
+  {
+    Name: "Runner One",
+    Brand: "Stride",
+    Category: "Running",
+    Gender: "Unisex",
+  },
   { Name: "Court Low", Brand: "Step", Category: "Lifestyle", Gender: "Women" },
 ];
 

@@ -6,9 +6,13 @@ export function calculateCartTotals(
   const itemCount = cart.reduce((total, line) => total + line.quantity, 0);
   const subtotalCents = cart.reduce((total, line) => {
     const product = products.find((item) => item.Id === line.productId);
-    return total + (product ? Math.round(product.price * 100) * line.quantity : 0);
+    return (
+      total + (product ? Math.round(product.price * 100) * line.quantity : 0)
+    );
   }, 0);
-  const discountCents = promoApplied ? Math.round(subtotalCents * discountRate) : 0;
+  const discountCents = promoApplied
+    ? Math.round(subtotalCents * discountRate)
+    : 0;
   const taxableCents = subtotalCents - discountCents;
   const taxCents = Math.round(taxableCents * taxRate);
 

@@ -16,11 +16,14 @@ test("calculates subtotal, tax, and total in cents", () => {
 });
 
 test("applies promo discount before estimating tax", () => {
-  assert.deepEqual(calculateCartTotals(cart, products, { promoApplied: true }), {
-    itemCount: 2,
-    subtotalCents: 36000,
-    discountCents: 3600,
-    taxCents: 2430,
-    totalCents: 34830,
-  });
+  assert.deepEqual(
+    calculateCartTotals(cart, products, { promoApplied: true }),
+    {
+      itemCount: 2,
+      subtotalCents: 36000,
+      discountCents: 3600,
+      taxCents: 2430,
+      totalCents: 34830,
+    },
+  );
 });

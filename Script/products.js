@@ -6,7 +6,8 @@ import { readWishlist, saveWishlist } from "./storage.js";
 const productGrid = document.querySelector(".heroGrid");
 const searchInput = document.querySelector("#product-search");
 const resultsMessage = document.querySelector("#catalog-results");
-const initialSearch = new URLSearchParams(window.location.search).get("q") || "";
+const initialSearch =
+  new URLSearchParams(window.location.search).get("q") || "";
 const validProductIds = new Set(products.map((product) => product.Id));
 
 function displayAllProduct(search = "") {
@@ -59,7 +60,9 @@ function displayAllProduct(search = "") {
 
 searchInput.value = initialSearch;
 displayAllProduct(initialSearch);
-searchInput.addEventListener("input", () => displayAllProduct(searchInput.value));
+searchInput.addEventListener("input", () =>
+  displayAllProduct(searchInput.value),
+);
 
 function attachAddToCartHandlers() {
   document.querySelectorAll(".js-addTocart").forEach((addtoCart) => {
@@ -82,7 +85,10 @@ function addWishlistListeners() {
     const isSaved = wishlist.includes(productId);
     heart.classList.toggle("fa-solid", isSaved);
     heart.classList.toggle("fa-regular", !isSaved);
-    heart.setAttribute("aria-label", isSaved ? "Remove from wishlist" : "Add to wishlist");
+    heart.setAttribute(
+      "aria-label",
+      isSaved ? "Remove from wishlist" : "Add to wishlist",
+    );
 
     heart.addEventListener("click", (event) => {
       event.stopPropagation();

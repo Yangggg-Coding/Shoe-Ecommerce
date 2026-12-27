@@ -83,7 +83,10 @@ if (!product) {
     ".js-quantity-minus, .js-quantity-plus",
   );
   const getSelectedSize = () =>
-    Number(productContainer.querySelector(".js-size-option.is-selected").dataset.size);
+    Number(
+      productContainer.querySelector(".js-size-option.is-selected").dataset
+        .size,
+    );
   const updateStockMessage = () => {
     const selectedOption = sizeOptions.find(
       (option) => Number(option.dataset.size) === getSelectedSize(),
@@ -93,10 +96,9 @@ if (!product) {
       Number(selectedOption.dataset.stock) -
       getCartQuantity(product.Id, getSelectedSize());
     quantityButtons.forEach((button) => {
-      button.disabled =
-        button.classList.contains("js-quantity-minus")
-          ? quantity <= 1
-          : quantity >= Math.max(remaining, 1);
+      button.disabled = button.classList.contains("js-quantity-minus")
+        ? quantity <= 1
+        : quantity >= Math.max(remaining, 1);
     });
     const addButton = productContainer.querySelector(".js-addTocart");
     addButton.disabled = remaining <= 0;
@@ -122,24 +124,30 @@ if (!product) {
     button.addEventListener("click", () => {
       const direction = button.classList.contains("js-quantity-plus") ? 1 : -1;
       const max = Number(
-        sizeOptions.find((option) => Number(option.dataset.size) === getSelectedSize())
-          .dataset.stock,
+        sizeOptions.find(
+          (option) => Number(option.dataset.size) === getSelectedSize(),
+        ).dataset.stock,
       );
       quantityDisplay.textContent = String(
-        Math.min(max, Math.max(1, Number(quantityDisplay.textContent) + direction)),
+        Math.min(
+          max,
+          Math.max(1, Number(quantityDisplay.textContent) + direction),
+        ),
       );
       updateStockMessage();
     });
   });
 
-  productContainer.querySelector(".js-addTocart").addEventListener("click", () => {
-    const quantity = Number(quantityDisplay.textContent);
-    const added = addToCart(product.Id, getSelectedSize(), quantity);
-    productContainer.querySelector(".js-cart-feedback").textContent = added
-      ? `Added ${added} pair${added === 1 ? "" : "s"} in size ${getSelectedSize()}.`
-      : `No more stock is available in size ${getSelectedSize()}.`;
-    updateStockMessage();
-  });
+  productContainer
+    .querySelector(".js-addTocart")
+    .addEventListener("click", () => {
+      const quantity = Number(quantityDisplay.textContent);
+      const added = addToCart(product.Id, getSelectedSize(), quantity);
+      productContainer.querySelector(".js-cart-feedback").textContent = added
+        ? `Added ${added} pair${added === 1 ? "" : "s"} in size ${getSelectedSize()}.`
+        : `No more stock is available in size ${getSelectedSize()}.`;
+      updateStockMessage();
+    });
 
   updateStockMessage();
 }

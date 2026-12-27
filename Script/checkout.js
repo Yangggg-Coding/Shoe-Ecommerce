@@ -66,13 +66,8 @@ function renderCart() {
 }
 
 function updateSummary() {
-  const {
-    itemCount,
-    subtotalCents,
-    discountCents,
-    taxCents,
-    totalCents,
-  } = calculateCartTotals(cart, products, { promoApplied });
+  const { itemCount, subtotalCents, discountCents, taxCents, totalCents } =
+    calculateCartTotals(cart, products, { promoApplied });
 
   cartCount.textContent = `${itemCount} ${itemCount === 1 ? "Item" : "Items"}`;
   subtotalElement.textContent = formatMoney(subtotalCents);
@@ -135,7 +130,8 @@ checkoutForm.addEventListener("submit", (event) => {
   checkoutMessage.textContent = "";
 
   if (getCartItemCount() === 0) {
-    checkoutMessage.textContent = "Your cart is empty. Add an item before placing an order.";
+    checkoutMessage.textContent =
+      "Your cart is empty. Add an item before placing an order.";
     checkoutMessage.dataset.status = "error";
     return;
   }

@@ -30,13 +30,8 @@ globalThis.CustomEvent = class CustomEvent {
 localStorage.setItem("addtocart", JSON.stringify([1, 1, 1]));
 localStorage.setItem("cartSizes", JSON.stringify({ 1: "41" }));
 
-const {
-  addToCart,
-  cart,
-  clearCart,
-  getCartItemCount,
-  setCartQuantity,
-} = await import("../Script/cart.js?cart-tests");
+const { addToCart, cart, clearCart, getCartItemCount, setCartQuantity } =
+  await import("../Script/cart.js?cart-tests");
 const { products } = await import("../Data/data.js");
 
 test("migrates the old product-id cart and size into quantity lines", () => {

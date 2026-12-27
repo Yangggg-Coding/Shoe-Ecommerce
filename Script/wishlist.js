@@ -7,7 +7,9 @@ const validProductIds = new Set(products.map((product) => product.Id));
 let wishlistIds = readWishlist(validProductIds);
 
 function renderWishlist() {
-  const savedProducts = products.filter((product) => wishlistIds.includes(product.Id));
+  const savedProducts = products.filter((product) =>
+    wishlistIds.includes(product.Id),
+  );
 
   if (savedProducts.length === 0) {
     wishlistContainer.innerHTML =

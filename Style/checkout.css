@@ -197,7 +197,9 @@ input::placeholder {
   background: var(--ink);
   color: #fff;
   cursor: pointer;
-  font: 600 14px "Poppins", sans-serif;
+  font:
+    600 14px "Poppins",
+    sans-serif;
   padding: 18px 20px;
   transition:
     transform 0.2s,

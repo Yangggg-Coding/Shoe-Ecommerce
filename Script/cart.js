@@ -92,12 +92,17 @@ export function addToCart(productId, size = 42, quantity = 1) {
   const normalizedSize = Number(size);
   const normalizedQuantity = Number(quantity);
   const variant = getVariant(normalizedProductId, normalizedSize);
-  if (!variant || !Number.isInteger(normalizedQuantity) || normalizedQuantity < 1) {
+  if (
+    !variant ||
+    !Number.isInteger(normalizedQuantity) ||
+    normalizedQuantity < 1
+  ) {
     return 0;
   }
 
   let line = cart.find(
-    (item) => item.productId === normalizedProductId && item.size === normalizedSize,
+    (item) =>
+      item.productId === normalizedProductId && item.size === normalizedSize,
   );
   const currentQuantity = line?.quantity || 0;
   const addedQuantity = Math.min(
@@ -125,7 +130,8 @@ export function addToCart(productId, size = 42, quantity = 1) {
 
 export function setCartQuantity(productId, size, quantity) {
   const line = cart.find(
-    (item) => item.productId === Number(productId) && item.size === Number(size),
+    (item) =>
+      item.productId === Number(productId) && item.size === Number(size),
   );
   if (!line) {
     return;
@@ -153,7 +159,8 @@ export function getCartItemCount() {
 export function getCartQuantity(productId, size) {
   return (
     cart.find(
-      (line) => line.productId === Number(productId) && line.size === Number(size),
+      (line) =>
+        line.productId === Number(productId) && line.size === Number(size),
     )?.quantity || 0
   );
 }
@@ -161,7 +168,10 @@ export function getCartQuantity(productId, size) {
 export function updateCartCounts() {
   document.querySelectorAll(".js-cart-count").forEach((countElement) => {
     countElement.textContent = String(getCartItemCount());
-    countElement.setAttribute("aria-label", `${getCartItemCount()} items in cart`);
+    countElement.setAttribute(
+      "aria-label",
+      `${getCartItemCount()} items in cart`,
+    );
   });
 }
 

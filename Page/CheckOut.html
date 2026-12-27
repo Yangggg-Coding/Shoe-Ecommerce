@@ -24,7 +24,9 @@
       </a>
       <h2>Check Out</h2>
       <div>
-        <a href="WishList.html" aria-label="Wishlist"><i class="fa-regular fa-heart" aria-hidden="true"></i></a>
+        <a href="WishList.html" aria-label="Wishlist"
+          ><i class="fa-regular fa-heart" aria-hidden="true"></i
+        ></a>
         <a class="cart-link" href="CheckOut.html" aria-label="Shopping cart">
           <i class="fa-solid fa-cart-arrow-down" aria-hidden="true"></i>
           <span class="js-cart-count" aria-label="0 items in cart">0</span>
@@ -49,7 +51,10 @@
           <div class="section-intro">
             <p class="eyebrow">Almost yours</p>
             <h1 id="checkout-title">Finish your order.</h1>
-            <p>This checkout is a front-end demo. It does not submit or save an order.</p>
+            <p>
+              This checkout is a front-end demo. It does not submit or save an
+              order.
+            </p>
           </div>
 
           <form id="checkout-form" novalidate>
@@ -116,8 +121,8 @@
             <fieldset>
               <legend><span>03</span> Demo order</legend>
               <p class="payment-disclaimer">
-                No payment details are requested. Placing an order only displays a
-                local demo confirmation; nothing is sent to a server.
+                No payment details are requested. Placing an order only displays
+                a local demo confirmation; nothing is sent to a server.
               </p>
             </fieldset>
 
@@ -125,7 +130,12 @@
               Place order <i class="fa-solid fa-arrow-right"></i>
             </button>
             <p class="terms">This demo does not place a real order.</p>
-            <p id="checkout-message" class="checkout-message" role="status" aria-live="polite"></p>
+            <p
+              id="checkout-message"
+              class="checkout-message"
+              role="status"
+              aria-live="polite"
+            ></p>
           </form>
         </section>
 
@@ -138,7 +148,14 @@
           <div id="js-cart-item"></div>
 
           <div class="promo-code">
-            <input id="promo-input" type="text" placeholder="Promo code (try STEP10)" aria-label="Promo code" autocomplete="off" maxlength="20" />
+            <input
+              id="promo-input"
+              type="text"
+              placeholder="Promo code (try STEP10)"
+              aria-label="Promo code"
+              autocomplete="off"
+              maxlength="20"
+            />
             <button id="promo-button" type="button">Apply</button>
           </div>
           <p class="promo-message" id="promo-message" aria-live="polite"></p>

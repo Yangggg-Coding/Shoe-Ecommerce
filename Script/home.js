@@ -36,4 +36,3 @@ bestSellerGrid.querySelectorAll("img").forEach((image) => {
     { once: true },
   );
 });
-

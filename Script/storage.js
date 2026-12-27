@@ -33,7 +33,9 @@ export function readWishlist(validProductIds) {
     return [];
   }
 
-  return [...new Set(wishlist.map(Number).filter((id) => validProductIds.has(id)))];
+  return [
+    ...new Set(wishlist.map(Number).filter((id) => validProductIds.has(id))),
+  ];
 }
 
 export function saveWishlist(wishlist) {
