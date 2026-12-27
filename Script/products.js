@@ -1,10 +1,12 @@
 import { products } from "../Data/data.js";
-import { cart } from "./cart.js";
+import { addToCart } from "./cart.js";
+import { readWishlist, saveWishlist } from "./storage.js";
 
 const productGrid = document.querySelector(".heroGrid");
 const searchInput = document.querySelector("#product-search");
 const resultsMessage = document.querySelector("#catalog-results");
 const initialSearch = new URLSearchParams(window.location.search).get("q") || "";
+const validProductIds = new Set(products.map((product) => product.Id));
 
 function displayAllProduct(search = "") {
   const query = search.trim().toLowerCase();
@@ -23,7 +25,7 @@ function displayAllProduct(search = "") {
           data-product-id="${shoe.Id}"
       >        
         <img src="${shoe.Image}" alt="${shoe.Name}" />
-        <button type="button" data-product-id="${shoe.Id}" class="fa-regular fa-heart product-heart js-product-heart" title="Add to wishlist" aria-label="Add to wishlist"></button>
+        <button type="button" data-product-id="${shoe.Id}" class="fa-regular fa-heart product-heart js-product-heart" title="Add to wishlist" aria-label="Add ${shoe.Name} to wishlist"></button>
         <h4>${shoe.Name}</h4>  
         <span>1 Color</span>
       </div> 
@@ -59,19 +61,18 @@ searchInput.addEventListener("input", () => displayAllProduct(searchInput.value)
 export function addtocart() {
   document.querySelectorAll(".js-addTocart").forEach((addtoCart) => {
     addtoCart.addEventListener("click", () => {
-    const productId = Number(addtoCart.dataset.productId);
-      cart.push(productId);
-      localStorage.setItem("addtocart", JSON.stringify(cart));
-    addtoCart.textContent = "Added";
-    window.setTimeout(() => {
-      addtoCart.textContent = "Add to Cart";
-    }, 1200);
+      const productId = Number(addtoCart.dataset.productId);
+      const added = addToCart(productId);
+      addtoCart.textContent = added ? "Added" : "Out of stock";
+      window.setTimeout(() => {
+        addtoCart.textContent = "Add to Cart";
+      }, 1200);
     });
   });
 }
 
 function addWishlistListeners() {
-  const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+  const wishlist = readWishlist(validProductIds);
 
   document.querySelectorAll(".js-product-heart").forEach((heart) => {
     const productId = Number(heart.dataset.productId);
@@ -82,14 +83,14 @@ function addWishlistListeners() {
 
     heart.addEventListener("click", (event) => {
       event.stopPropagation();
-      const currentWishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      const currentWishlist = readWishlist(validProductIds);
       const productIndex = currentWishlist.indexOf(productId);
       if (productIndex === -1) {
         currentWishlist.push(productId);
       } else {
         currentWishlist.splice(productIndex, 1);
       }
-      localStorage.setItem("wishlist", JSON.stringify(currentWishlist));
+      saveWishlist(currentWishlist);
       const saved = currentWishlist.includes(productId);
       heart.classList.toggle("fa-solid", saved);
       heart.classList.toggle("fa-regular", !saved);
