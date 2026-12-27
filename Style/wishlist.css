@@ -35,13 +35,13 @@ body {
   line-height: 0.9;
 }
 
-#js-wishlish {
+#js-wishlist {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 34px 22px;
 }
 
-#js-wishlish > div {
+#js-wishlist > div {
   min-width: 0;
   padding: 12px;
   background: #fffdfa;
@@ -52,17 +52,22 @@ body {
     box-shadow 0.25s ease;
 }
 
-#js-wishlish > div:hover {
+#js-wishlist > div:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 30px rgba(23, 23, 23, 0.08);
 }
 
-#js-wishlish .hero-text {
+#js-wishlist .hero-text {
   position: relative;
-  cursor: pointer;
 }
 
-#js-wishlish .hero-text img {
+#js-wishlist .wishlist-product-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+#js-wishlist .hero-text img {
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -72,25 +77,33 @@ body {
   transition: transform 0.3s ease;
 }
 
-#js-wishlish > div:hover .hero-text img {
+#js-wishlist > div:hover .hero-text img {
   transform: scale(1.025);
 }
 
-#js-wishlish .hero-text h4 {
+#js-wishlist .hero-text h4 {
   margin-top: 16px;
   color: #171717;
   font-size: 1.05rem;
   font-weight: 600;
 }
 
-#js-wishlish .hero-text span {
+#js-wishlist .empty-wishlist {
+  grid-column: 1 / -1;
+}
+
+#js-wishlist .empty-wishlist a {
+  color: #a53d1e;
+}
+
+#js-wishlist .hero-text span {
   display: block;
   margin-top: 4px;
   color: #817b72;
   font-size: 0.76rem;
 }
 
-#js-wishlish .product-heart {
+#js-wishlist .product-heart {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -107,7 +120,7 @@ body {
   z-index: 1;
 }
 
-#js-wishlish .price {
+#js-wishlist .price {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -115,13 +128,13 @@ body {
   margin-top: 14px;
 }
 
-#js-wishlish .price p {
+#js-wishlist .price p {
   color: #171717;
   font-size: 1rem;
   font-weight: 600;
 }
 
-#js-wishlish .price button {
+#js-wishlist .price button {
   padding: 10px 14px;
   color: #fff;
   background: #171717;
@@ -132,7 +145,7 @@ body {
   transition: 0.2s ease;
 }
 
-#js-wishlish .price button:hover {
+#js-wishlist .price button:hover {
   color: #171717;
   background: transparent;
   transform: translateY(-2px);
@@ -143,7 +156,7 @@ body {
     padding: 38px 18px 72px;
   }
 
-  #js-wishlish {
+  #js-wishlist {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -158,16 +171,16 @@ body {
     margin-bottom: 28px;
   }
 
-  #js-wishlish {
+  #js-wishlist {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
     gap: 24px 12px;
   }
 
-  #js-wishlish .hero-text h4 {
+  #js-wishlist .hero-text h4 {
     font-size: 0.9rem;
   }
 
-  #js-wishlish .price button {
+  #js-wishlist .price button {
     padding: 8px 10px;
     white-space: nowrap;
   }
@@ -178,7 +191,7 @@ body {
     font-size: 2.2rem;
   }
 
-  #js-wishlish .price {
+  #js-wishlist .price {
     flex-direction: column;
     align-items: flex-start;
   }
