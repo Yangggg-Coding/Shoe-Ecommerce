@@ -17,17 +17,13 @@ function displayAllProduct(search = "") {
     .map(
       (shoe) => `
     <div >
-      <div
-        class="hero-text js-product-container"
-          data-product-id="${shoe.Id}"
-          role="link"
-          tabindex="0"
-          aria-label="View ${shoe.Name} details"
-      >        
-        <img src="${shoe.Image}" alt="${shoe.Name}" />
+      <div class="hero-text">
+        <a class="product-details-link" href="Infor-Each-product.html?id=${shoe.Id}">
+          <img src="${shoe.Image}" alt="${shoe.Name}" loading="lazy" />
+          <h4>${shoe.Name}</h4>
+          <span>${shoe.Category}</span>
+        </a>
         <button type="button" data-product-id="${shoe.Id}" class="fa-regular fa-heart product-heart js-product-heart" title="Add to wishlist" aria-label="Add ${shoe.Name} to wishlist"></button>
-        <h4>${shoe.Name}</h4>  
-        <span>1 Color</span>
       </div> 
        <div class='price'>
           <p>$${shoe.price}</p>        
@@ -41,18 +37,6 @@ function displayAllProduct(search = "") {
   resultsMessage.textContent = visibleProducts.length
     ? `${visibleProducts.length} ${visibleProducts.length === 1 ? "shoe" : "shoes"} found`
     : "No shoes match your search. Try another name, brand, or style.";
-
-  document.querySelectorAll(".js-product-container").forEach((product) => {
-    const openProduct = () => {
-      window.location.href = `Infor-Each-product.html?id=${product.dataset.productId}`;
-    };
-    product.addEventListener("click", openProduct);
-    product.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        openProduct();
-      }
-    });
-  });
 
   attachAddToCartHandlers();
   addWishlistListeners();

@@ -125,7 +125,12 @@ main {
 
 .hero-text {
   position: relative;
-  cursor: pointer;
+}
+
+.product-details-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }
 
 .hero-grid > div:hover .hero-text img {
