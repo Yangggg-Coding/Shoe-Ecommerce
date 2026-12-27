@@ -141,6 +141,11 @@ export function setCartQuantity(productId, size, quantity) {
   saveCart();
 }
 
+export function clearCart() {
+  cart.splice(0, cart.length);
+  saveCart();
+}
+
 export function getCartItemCount() {
   return cart.reduce((total, line) => total + line.quantity, 0);
 }
