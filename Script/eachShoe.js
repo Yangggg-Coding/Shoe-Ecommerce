@@ -19,6 +19,7 @@ if (!product) {
     </section>
   `;
 } else {
+  const fallbackImage = "../Image/Shoe/air2.jpg";
   document.title = `${product.Name} | Sneaker Step`;
   productContainer.innerHTML = `
     <section class="hero">
@@ -82,6 +83,15 @@ if (!product) {
   const quantityButtons = productContainer.querySelectorAll(
     ".js-quantity-minus, .js-quantity-plus",
   );
+  productContainer.querySelectorAll("img").forEach((image) => {
+    image.addEventListener(
+      "error",
+      () => {
+        image.src = fallbackImage;
+      },
+      { once: true },
+    );
+  });
   const getSelectedSize = () =>
     Number(
       productContainer.querySelector(".js-size-option.is-selected").dataset
@@ -123,11 +133,13 @@ if (!product) {
   quantityButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const direction = button.classList.contains("js-quantity-plus") ? 1 : -1;
-      const max = Number(
-        sizeOptions.find(
-          (option) => Number(option.dataset.size) === getSelectedSize(),
-        ).dataset.stock,
+      const selectedOption = sizeOptions.find(
+        (option) => Number(option.dataset.size) === getSelectedSize(),
       );
+      const remaining =
+        Number(selectedOption.dataset.stock) -
+        getCartQuantity(product.Id, getSelectedSize());
+      const max = Math.max(remaining, 1);
       quantityDisplay.textContent = String(
         Math.min(
           max,

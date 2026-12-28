@@ -9,6 +9,7 @@ const resultsMessage = document.querySelector("#catalog-results");
 const initialSearch =
   new URLSearchParams(window.location.search).get("q") || "";
 const validProductIds = new Set(products.map((product) => product.Id));
+const fallbackImage = "../Image/Shoe/air2.jpg";
 
 function displayAllProduct(search = "") {
   const visibleProducts = searchProducts(products, search);
@@ -40,6 +41,7 @@ function displayAllProduct(search = "") {
 
   attachAddToCartHandlers();
   addWishlistListeners();
+  addImageFallbacks();
 }
 
 searchInput.value = initialSearch;
@@ -92,5 +94,19 @@ function addWishlistListeners() {
         saved ? "Remove from wishlist" : "Add to wishlist",
       );
     });
+  });
+}
+
+function addImageFallbacks() {
+  productGrid.querySelectorAll("img").forEach((image) => {
+    image.addEventListener(
+      "error",
+      () => {
+        if (image.src !== new URL(fallbackImage, window.location.href).href) {
+          image.src = fallbackImage;
+        }
+      },
+      { once: true },
+    );
   });
 }
